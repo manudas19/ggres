@@ -1,0 +1,33 @@
+@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+
+#mobileMenuOverlay{opacity:0;transition:opacity 300ms ease-in-out;}
+
+#clients .client-marquee{position:relative;display:flex;width:100vw;margin-left:calc(50% - 50vw);flex-direction:column;gap:1.5rem;overflow:hidden;padding-block:.5rem;}
+#clients .client-marquee-row{overflow:hidden;}
+#clients .client-marquee-track{display:flex;width:max-content;animation:client-marquee-scroll 48s linear infinite;}
+#clients .client-marquee-row:nth-child(2) .client-marquee-track{animation-duration:54s;}
+#clients .client-marquee-row:nth-child(3) .client-marquee-track{animation-duration:60s;}
+#clients .client-marquee-group{display:flex;flex:none;align-items:center;gap:clamp(2rem,4vw,3.5rem);padding-right:clamp(2rem,4vw,3.5rem);}
+#clients .client-logo-item{display:flex;width:clamp(120px,13vw,168px);height:4.5rem;flex:none;align-items:center;justify-content:center;}
+#clients .client-logo{max-width:100%;max-height:3.5rem;object-fit:contain;}
+#clients .client-logo-dark-art{background:#004c33;border-radius:.25rem;padding:.35rem .65rem;}
+#clients .client-wordmark{color:#004c33;font-size:1.25rem;font-weight:700;letter-spacing:-.025em;white-space:nowrap;}
+
+@keyframes client-marquee-scroll{
+  to{transform:translateX(-50%);}
+}
+
+@media(max-width:640px){
+  #clients .client-marquee{gap:1rem;}
+  #clients .client-marquee-track{animation-duration:40s;}
+  #clients .client-marquee-row:nth-child(2) .client-marquee-track{animation-duration:44s;}
+  #clients .client-marquee-row:nth-child(3) .client-marquee-track{animation-duration:48s;}
+  #clients .client-logo-item{width:120px;height:3.75rem;}
+  #clients .client-logo{max-height:3rem;}
+  #clients .client-wordmark{font-size:1.1rem;}
+}
+
+@media(prefers-reduced-motion:reduce){
+  #clients .client-marquee-track{animation:none;}
+  #clients .client-marquee-group[aria-hidden="true"]{display:none;}
+}
