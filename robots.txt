@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.ggres.in/sitemap.xml
+Sitemap: https://ggres.in/sitemap.xml
